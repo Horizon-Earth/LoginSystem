@@ -1,16 +1,16 @@
-# 📁 documents
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Documentos de consulta
+
+[LoginSystem](../../README.md) · [Materiais de apoio](../README.md)
 
 Guias da disciplina, apostilas, artigos e manuais utilizados para consulta.
-
-## 📌 Aguardando conteúdo
-
-Ainda não foram adicionados documentos de consulta.
 
 ## Material já registrado
 
 Documentações e livros consultados pela equipe durante o desenvolvimento do **LoginSystem**.
 
-## 📘 Documentação
+## Documentação
 
 | Material | Descrição | Link |
 |---|---|---|
@@ -18,7 +18,3 @@ Documentações e livros consultados pela equipe durante o desenvolvimento do **
 | JavaFX API (Javadoc) | Referência das classes e métodos do JavaFX (versão 24) | [Javadoc](https://openjfx.io/javadoc/24/) |
 
 > Livros comerciais não são armazenados no repositório por questões de direitos autorais. Apenas a referência fica registrada aqui.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)

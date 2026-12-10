@@ -1,4 +1,10 @@
-# Slides do LoginSystem
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Apresentação e demonstração
+
+[LoginSystem](../../README.md) · [Documentação do projeto](../README.md)
+
+Use o roteiro para preparar o pitch e a demonstração.
 
 1. **Objetivo:** permitir que somente contas válidas iniciem uma sessão.
 2. **Implementação:** `TelaLogin` dispara a autenticação, `UsuarioDAO` consulta o MySQL e `PainelPrincipal` recebe uma `Sessao`.

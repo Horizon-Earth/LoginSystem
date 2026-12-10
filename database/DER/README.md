@@ -1,4 +1,8 @@
-# DER do LoginSystem
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Diagrama entidade-relacionamento (DER)
+
+[LoginSystem](../../README.md) · [Dados e persistência](../README.md)
 
 Entidade persistida no [schema oficial](../schema.sql). Não há relações com tabelas de outros módulos.
 

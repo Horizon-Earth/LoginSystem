@@ -1,4 +1,8 @@
-# Banco de dados do LoginSystem
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Dados e persistência
+
+[LoginSystem](../README.md)
 
 A autenticação por senha e por Google persiste contas no MySQL.
 

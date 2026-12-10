@@ -1,4 +1,10 @@
-# Protótipo de navegação do LoginSystem
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Fluxo de navegação
+
+[LoginSystem](../../../README.md) · [Interface e experiência de uso](../README.md)
+
+Siga um cenário de uso do começo ao fim.
 
 1. Abrir a tela e digitar uma conta de demonstração.
 2. Com dados incorretos, permanecer na entrada e ler a mensagem. Com dados válidos, abrir o painel da sessão.

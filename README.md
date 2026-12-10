@@ -19,7 +19,7 @@ Instituto Federal de Educação, Ciência e Tecnologia do Ceará – IFCE
 
 ## 📝 Sobre o projeto
 
-O **LoginSystem** é o módulo de autenticação do **Horizon Earth**. Ele controla o acesso do usuário e, após o login, direciona para o painel principal da aplicação.
+O **LoginSystem** é o módulo de autenticação do **Horizon Earth**. Ele controla o acesso do usuário e, após o login, abre o painel da sessão, com identificação, horário de acesso e opção de sair. O painel ainda não abre a Agenda de Contatos nem o HorizonSoftware.
 
 ## 🎯 Objetivos
 
@@ -39,6 +39,10 @@ O **LoginSystem** é o módulo de autenticação do **Horizon Earth**. Ele contr
 - Google OAuth 2.0 com PKCE
 - Git e GitHub
 - Eclipse IDE
+
+## Interface
+
+Os [mockups versionados](docs/ui-ux/mockups/README.md) registram a evolução visual do login. Os ícones e imagens que o aplicativo usa ficam em `resources/`.
 
 ## 👥 Equipe
 

@@ -1,13 +1,9 @@
-# 📁 mockups
+# Mockups da tela de login
 
-Representações visuais detalhadas da aparência das telas.
+Versões das propostas visuais do LoginSystem. São referências de design, não capturas da execução nem arquivos necessários para compilar o aplicativo. Os originais ficam no [acervo Design](https://github.com/Horizon-Earth/Design/tree/main/Login).
 
-## 📌 Aguardando conteúdo
+- [V.1.0.png](V.1.0.png)
+- [V.2.0.png](V.2.0.png)
+- [V.3.0.png](V.3.0.png)
 
-Ainda não foram adicionadas representações detalhadas das telas.
-
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../../README.md) · [Pasta anterior](../README.md)
+[Voltar ao README do projeto](../../../README.md).

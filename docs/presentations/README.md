@@ -1,13 +1,7 @@
-# 📁 presentations
+# Slides do LoginSystem
 
-Slides e materiais de apresentação e demonstração do projeto.
+1. **Objetivo:** permitir que somente contas válidas iniciem uma sessão.
+2. **Implementação:** `TelaLogin` dispara a autenticação, `UsuarioDAO` consulta o MySQL e `PainelPrincipal` recebe uma `Sessao`.
+3. **Resultado e limite:** cadastro e entrada local; OAuth Google é opcional e depende de configuração. O menu que abre Agenda e Globo não está integrado na versão revisada.
 
-## 📌 Aguardando conteúdo
-
-A equipe ainda não adicionou os slides e materiais de apresentação previstos para esta pasta.
-
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+**Demonstração:** preparar MySQL e um usuário de teste. Mostrar a recusa com uma senha incorreta, entrar corretamente, mostrar a sessão e sair. Não exibir a senha nem os arquivos de configuração.

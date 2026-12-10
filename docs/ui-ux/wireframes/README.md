@@ -1,13 +1,17 @@
-# 📁 wireframes
+# Wireframe de login e sessão
 
-Esboços da disposição dos componentes e da estrutura das telas.
+```text
++----------------------+---------------------------+
+| Horizon Earth        | Usuário                   |
+| Marca e identidade   | Senha [mostrar/ocultar]   |
+|                      | [ Entrar no Sistema ]     |
+|                      | Cadastre-se               |
+|                      | [Google] [Apple]           |
++----------------------+---------------------------+
+                            |
+                            v
+                     Painel da sessão
+                     Usuário, horário e [Sair]
+```
 
-## 📌 Aguardando conteúdo
-
-Ainda não foram adicionados esboços de telas.
-
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../../README.md) · [Pasta anterior](../README.md)
+[Mockups versionados](../mockups/README.md). O botão Apple está indisponível nesta versão; o painel ainda não é o menu integrado.

@@ -1,13 +1,15 @@
-# 📁 uml
+# Diagrama de classes do LoginSystem
 
-Diagramas UML de classes, casos de uso, sequência e atividades.
+Recorte do fluxo de entrada. As setas mostram uso ou dependência, não herança.
 
-## 📌 Aguardando conteúdo
-
-Os diagramas UML previstos ainda não foram adicionados.
-
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+```mermaid
+classDiagram
+    TelaLogin ..> Autenticacao
+    TelaLogin ..> AutenticacaoGoogle
+    TelaLogin ..> TelaCadastro
+    TelaLogin ..> PainelPrincipal
+    Autenticacao ..> UsuarioDAO
+    UsuarioDAO ..> ConexaoBD
+    UsuarioDAO ..> Usuario
+    PainelPrincipal --> Sessao
+```

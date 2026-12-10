@@ -1,13 +1,14 @@
-# 📁 diagrams
+# Fluxo de autenticação e sessão
 
-Fluxogramas e diagramas de arquitetura; UML fica em docs/uml/ e modelagem de banco em database/.
-
-## 📌 Aguardando conteúdo
-
-Ainda não foram adicionados fluxogramas ou diagramas de arquitetura.
-
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+```mermaid
+flowchart TD
+    A["TelaLogin"] --> B{"Forma de entrada"}
+    B -->|"Senha"| C["Autenticacao e UsuarioDAO verificam a conta"]
+    B -->|"Google"| D["AutenticacaoGoogle abre navegador externo"]
+    D --> E["Sistema localiza ou cria conta vinculada"]
+    C --> F{"Sessão criada?"}
+    E --> F
+    F -->|"Não"| G["A tela informa a falha"]
+    F -->|"Sim"| H["PainelPrincipal mostra a sessão"]
+    H -->|"Sair"| A
+```

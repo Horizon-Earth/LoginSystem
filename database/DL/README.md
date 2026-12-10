@@ -1,4 +1,8 @@
-# Modelo lógico do LoginSystem
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Modelo lógico (DL)
+
+[LoginSystem](../../README.md) · [Dados e persistência](../README.md)
 
 Banco: `loginsystem`. Tabela: `usuarios`.
 

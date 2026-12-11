@@ -14,8 +14,6 @@
 
 O botão Apple ainda não está disponível. O painel ainda não abre a Agenda ou o Globo.
 
-![Proposta visual da tela de login com área de marca, campos de acesso e botões de entrada](docs/ui-ux/mockups/V.3.0.png)
-
 ## Como executar
 
 ### 1. Preparar o projeto
@@ -102,7 +100,7 @@ Bancos criados na v2.0.0 precisam do script `database/migrar-v2-0-para-v2-1-goog
 
 - [Código Java](src/loginsystem/README.md): telas, autenticação, sessão, validação e persistência.
 - [Modelagem do banco](database/README.md): DER, DL, criação e migração.
-- [Documentação](docs/README.md), [propostas de tela](docs/ui-ux/mockups/README.md) e [roteiro de demonstração](docs/presentations/README.md).
+- [Documentação](docs/README.md), [acervo de propostas antigas (não são capturas do app)](docs/ui-ux/mockups/README.md) e [roteiro de demonstração](docs/presentations/README.md).
 - [Equipe da Horizon Earth](https://github.com/Horizon-Earth).
 
 <details>

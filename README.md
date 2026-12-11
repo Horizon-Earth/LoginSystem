@@ -97,7 +97,25 @@ A autenticação Google é opcional. Para habilitá-la:
 3. Informe o Client ID e o Client Secret da credencial.
 4. Inclua as contas de teste nas configurações do consentimento, quando necessário.
 
-O arquivo `resources/google.properties` é local, está no `.gitignore` e não deve ser publicado. Para detalhes do fluxo OAuth, consulte a documentação do código.
+O arquivo `resources/google.properties` é local, está no `.gitignore` e não deve ser publicado. O fluxo usa OAuth 2.0 com PKCE, abre o navegador padrão e recebe o retorno por um callback local temporário. O sistema só aceita endereços de e-mail verificados pelo Google.
+
+Contas Google são registradas na tabela `usuarios` com `provedor = 'google'` e identificador Google. Se um e-mail já estiver cadastrado com senha, o LoginSystem não combina automaticamente as duas contas; nesse caso, a pessoa deve entrar com a conta local.
+
+**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber a migração abaixo antes de utilizar o login com Google. Execute com um usuário MySQL que tenha privilégio de `ALTER`:
+
+**Linux (Ubuntu):**
+
+~~~bash
+sudo mysql loginsystem < database/migrar-v2-0-para-v2-1-google.sql
+~~~
+
+**Windows ou macOS:**
+
+~~~bash
+mysql -u root -p loginsystem < database/migrar-v2-0-para-v2-1-google.sql
+~~~
+
+Para detalhes do fluxo OAuth e da estrutura do banco, consulte a documentação do código e a pasta `database/`.
 
 ## Organização do repositório
 

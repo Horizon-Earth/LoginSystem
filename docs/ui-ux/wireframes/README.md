@@ -12,7 +12,7 @@ Repare na posição dos controles e nas informações disponíveis.
 | Marca e identidade   | Senha [mostrar/ocultar]   |
 |                      | [ Entrar no Sistema ]     |
 |                      | Cadastre-se               |
-|                      | [Google] [Apple]           |
+|                      | [Google]                   |
 +----------------------+---------------------------+
                             |
                             v
@@ -20,4 +20,4 @@ Repare na posição dos controles e nas informações disponíveis.
                      Usuário, horário e [Sair]
 ```
 
-[Mockups versionados](../mockups/README.md). O botão Apple está indisponível nesta versão; o painel ainda não é o menu integrado.
+[Mockups versionados](../mockups/README.md).

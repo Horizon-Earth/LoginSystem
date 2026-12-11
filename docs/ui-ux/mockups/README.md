@@ -4,7 +4,7 @@
 
 [LoginSystem](../../../README.md) · [Interface e experiência de uso](../README.md)
 
-Propostas visuais da tela de login. São referências de design, não capturas da execução nem dependências do aplicativo.
+Estas são propostas antigas de design. Nenhuma imagem abaixo deve ser usada como captura da tela atual do aplicativo.
 
 - [V.1.0.png](V.1.0.png)
 - [V.2.0.png](V.2.0.png)

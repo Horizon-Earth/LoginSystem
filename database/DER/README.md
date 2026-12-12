@@ -4,21 +4,12 @@
 
 [LoginSystem](../../README.md) · [Banco de dados](../README.md)
 
-O diagrama representa a tabela persistida pelo [schema SQL](../scripts/schema.sql).
+O DER representa conceitualmente a entidade de usuários do LoginSystem, que reúne contas autenticadas por senha e contas autenticadas pelo Google.
 
-```mermaid
-erDiagram
-    USUARIOS {
-        INT id PK
-        VARCHAR usuario UK
-        VARCHAR email UK
-        VARCHAR senha_hash
-        VARCHAR provedor
-        VARCHAR google_id UK
-        VARCHAR foto_url
-        DATETIME criado_em
-        DATETIME ultimo_acesso
-    }
-```
+![Diagrama entidade-relacionamento da entidade usuarios](usuarios-DER.png)
 
-A tabela não possui relacionamentos com outras entidades. O campo `google_id` é único quando informado; contas locais podem manter esse campo nulo. A sessão da aplicação não é persistida como tabela.
+A entidade possui nove atributos. Os atributos sublinhados no diagrama identificam valores únicos: `id`, `usuario`, `email` e `google_id`. Os atributos marcados como opcionais podem receber valor nulo.
+
+A entidade não possui relacionamentos com outras entidades neste banco. A sessão da aplicação não é persistida como uma tabela.
+
+[Diagrama do modelo lógico (DL)](../DL/README.md) · [Script SQL](../scripts/schema.sql)

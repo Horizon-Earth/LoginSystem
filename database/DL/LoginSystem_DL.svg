@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#fff"/>
+  <text x="550" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#20242b">Modelo lógico — LoginSystem</text>
+  <rect x="220" y="100" width="660" height="590" rx="12" fill="#f8fafc" stroke="#263445" stroke-width="3"/>
+  <path d="M220 158 H880" stroke="#263445" stroke-width="3"/>
+  <text x="550" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#20242b">usuarios</text>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#20242b">
+    <text x="260" y="205">PK</text><text x="340" y="205">id</text><text x="650" y="205">INT UNSIGNED</text><path d="M250 220 H850" stroke="#d4dbe3"/>
+    <text x="260" y="255">UQ</text><text x="340" y="255">usuario</text><text x="650" y="255">VARCHAR(30) NOT NULL</text><path d="M250 270 H850" stroke="#d4dbe3"/>
+    <text x="260" y="305">UQ</text><text x="340" y="305">email</text><text x="650" y="305">VARCHAR(120) NOT NULL</text><path d="M250 320 H850" stroke="#d4dbe3"/>
+    <text x="340" y="355">senha_hash</text><text x="650" y="355">VARCHAR(255) NULL</text><path d="M250 370 H850" stroke="#d4dbe3"/>
+    <text x="340" y="405">provedor</text><text x="650" y="405">VARCHAR(20) NOT NULL</text><path d="M250 420 H850" stroke="#d4dbe3"/>
+    <text x="260" y="455">UQ</text><text x="340" y="455">google_id</text><text x="650" y="455">VARCHAR(255) NULL</text><path d="M250 470 H850" stroke="#d4dbe3"/>
+    <text x="340" y="505">foto_url</text><text x="650" y="505">VARCHAR(500) NULL</text><path d="M250 520 H850" stroke="#d4dbe3"/>
+    <text x="340" y="555">criado_em</text><text x="650" y="555">DATETIME NOT NULL</text><path d="M250 570 H850" stroke="#d4dbe3"/>
+    <text x="340" y="605">ultimo_acesso</text><text x="650" y="605">DATETIME NULL</text>
+  </g>
+  <text x="550" y="655" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#566273">PK = chave primária · UQ = valor único · NULL = campo opcional</text>
+</svg>

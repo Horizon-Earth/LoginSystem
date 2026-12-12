@@ -17,7 +17,8 @@ if [ ! -f resources/db.properties ] \
     && { [ -z "${LOGINSYSTEM_DB_URL:-}" ] || [ -z "${LOGINSYSTEM_DB_USER:-}" ] || [ -z "${LOGINSYSTEM_DB_PASSWORD:-}" ]; }; then
     cp resources/db.properties.example resources/db.properties
     printf 'Criei resources/db.properties a partir do exemplo.\n'
-    printf 'Configure a URL, o usuário e a senha do MySQL local e execute ./run.sh novamente.\n'
+    printf 'Antes de continuar, inicie o MySQL, crie o schema com: mysql -u root -p < database/schema.sql\n'
+    printf 'Crie o usuário/permissões conforme o README, ajuste resources/db.properties e rode ./run.sh novamente.\n'
     exit 1
 fi
 

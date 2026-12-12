@@ -106,8 +106,11 @@ public class TelaLogin {
             tarefa.setOnFailed(ev -> {
                 botaoEntrar.setDisable(false);
                 botaoEntrar.setText("Entrar");
-                tarefa.getException().printStackTrace();
-                Alertas.mostrarErroBanco();
+                Throwable erro = tarefa.getException();
+                if (erro != null) {
+                    erro.printStackTrace();
+                }
+                Alertas.mostrarErroBanco(erro != null ? erro.getMessage() : null);
             });
 
             Thread thread = new Thread(tarefa);

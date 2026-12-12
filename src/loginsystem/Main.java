@@ -15,8 +15,9 @@ public class Main extends Application {
 
         // Testa o MySQL em segundo plano e avisa já na abertura se estiver fora do ar
         Thread teste = new Thread(() -> {
-            if (!ConexaoBD.testar()) {
-                Platform.runLater(Alertas::mostrarErroBanco);
+            String erro = ConexaoBD.diagnosticarConexao();
+            if (erro != null) {
+                Platform.runLater(() -> Alertas.mostrarErroBanco(erro));
             }
         });
         teste.setDaemon(true);

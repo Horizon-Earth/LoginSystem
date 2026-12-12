@@ -106,8 +106,10 @@ public class TelaCadastro {
                 if (erro instanceof CadastroException) {
                     Alertas.mostrarErro("Não foi possível cadastrar", erro.getMessage());
                 } else {
-                    erro.printStackTrace();
-                    Alertas.mostrarErroBanco();
+                    if (erro != null) {
+                        erro.printStackTrace();
+                    }
+                    Alertas.mostrarErroBanco(erro != null ? erro.getMessage() : null);
                 }
             });
 

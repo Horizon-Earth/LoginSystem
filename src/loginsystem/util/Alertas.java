@@ -24,12 +24,15 @@ public class Alertas {
         alerta.showAndWait();
     }
 
-    /** Erro de conexão com o banco (MySQL desligado, senha errada no db.properties...). */
-    public static void mostrarErroBanco() {
+    /** Erro de conexão com o banco, com passos de configuração e detalhe do driver. */
+    public static void mostrarErroBanco(String detalhe) {
         mostrarErro("Erro de conexão",
-                "Não foi possível acessar o banco de dados.\n"
-                + "Verifique se o MySQL está em execução e se o arquivo "
-                + "resources/db.properties está correto.");
+                "Não foi possível conectar ao MySQL. Confira se o serviço está iniciado, "
+                + "se o banco e a tabela foram criados com database/schema.sql e se "
+                + "resources/db.properties contém a URL, o usuário e a senha corretos.\n\n"
+                + "Consulte a seção 'Como executar' do README para configurar o banco.\n\n"
+                + "Detalhe: " + (detalhe == null || detalhe.isBlank()
+                        ? "sem detalhes fornecidos pelo driver MySQL." : detalhe));
     }
 
     /** Alerta informativo genérico. */

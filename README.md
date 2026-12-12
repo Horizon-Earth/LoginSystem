@@ -61,13 +61,21 @@ Crie o banco e a tabela usando um usuário administrador do MySQL:
 mysql -u root -p < database/schema.sql
 ~~~
 
-Depois, crie o usuário local da aplicação e dê somente as permissões necessárias:
+Depois, abra uma sessão administrativa do MySQL:
+
+~~~bash
+mysql -u root -p
+~~~
+
+No prompt `mysql>`, crie o usuário da aplicação e dê somente as permissões necessárias. Use uma senha sua no lugar de `SUA_SENHA` e anote-a para preencher `resources/db.properties`:
 
 ~~~sql
 CREATE USER IF NOT EXISTS 'loginsystem'@'localhost' IDENTIFIED BY 'SUA_SENHA';
 GRANT SELECT, INSERT, UPDATE ON loginsystem.usuarios TO 'loginsystem'@'localhost';
 FLUSH PRIVILEGES;
 ~~~
+
+Saia do prompt com `exit`. O arquivo `resources/db.properties` precisa apontar para `localhost:3306/loginsystem`, usuário `loginsystem` e a mesma senha definida acima. O valor de exemplo não é uma senha real.
 
 ### 2. Configurar e iniciar
 

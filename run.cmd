@@ -17,7 +17,8 @@ if not exist "resources\db.properties" (
   if defined LOGINSYSTEM_DB_URL if defined LOGINSYSTEM_DB_USER if defined LOGINSYSTEM_DB_PASSWORD goto iniciar
   copy "resources\db.properties.example" "resources\db.properties" >nul
   echo Criei resources\db.properties a partir do exemplo.
-  echo Configure a URL, o usuario e a senha do MySQL local e execute run.cmd novamente.
+  echo Antes, inicie o MySQL e crie o schema: mysql -u root -p ^< database/schema.sql
+  echo Crie o usuario/permissoes conforme o README, ajuste db.properties e rode run.cmd novamente.
   exit /b 1
 )
 

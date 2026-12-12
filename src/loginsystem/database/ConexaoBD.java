@@ -33,13 +33,13 @@ public final class ConexaoBD {
         return DriverManager.getConnection(url, usuario, senha);
     }
 
-    /** Testa se o banco está acessível (usado na inicialização). */
-    public static boolean testar() {
+    /** Retorna null quando o banco está acessível ou uma descrição do erro. */
+    public static String diagnosticarConexao() {
         try (Connection c = obter()) {
-            return c.isValid(3);
+            return c.isValid(3) ? null : "O servidor MySQL não validou a conexão.";
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
+            return e.getMessage();
         }
     }
 

@@ -2,18 +2,20 @@
 
 # Modelo lógico (DL)
 
-[LoginSystem](../../README.md) · [Dados e persistência](../README.md)
+[LoginSystem](../../README.md) · [Banco de dados](../README.md)
 
-Banco: `loginsystem`. Tabela: `usuarios`.
+Banco: `loginsystem` · Tabela: `usuarios`
 
-| Campo | Tipo | Regra |
-| --- | --- | --- |
-| `id` | INT UNSIGNED | Chave primária autoincremental |
-| `usuario`, `email` | VARCHAR(30), VARCHAR(120) | Obrigatórios e únicos |
-| `senha_hash` | VARCHAR(255) | Pode ser nulo para login Google |
-| `provedor` | VARCHAR(20) | Obrigatório, padrão `senha`; valores permitidos `senha` e `google` |
-| `google_id` | VARCHAR(255) | Opcional, único quando informado |
-| `foto_url` | VARCHAR(500) | Opcional |
-| `criado_em`, `ultimo_acesso` | DATETIME | Criação obrigatória com data atual; último acesso opcional |
+![Diagrama do modelo lógico da tabela usuarios](LoginSystem_DL.svg)
 
-[SQL de referência](../schema.sql).
+## Restrições
+
+- `id`: chave primária com incremento automático.
+- `usuario` e `email`: obrigatórios e únicos.
+- `senha_hash`: permite valor nulo para contas Google.
+- `provedor`: obrigatório, padrão `senha`, limitado a `senha` ou `google`.
+- `google_id`: opcional e único quando informado.
+- `criado_em`: preenchido automaticamente na criação.
+- `ultimo_acesso` e `foto_url`: opcionais.
+
+[Script SQL de referência](../scripts/schema.sql).

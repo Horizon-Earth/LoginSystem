@@ -78,8 +78,6 @@ O fluxo OAuth 2.0 com PKCE, os endpoints públicos do Google e a lógica de call
 
 Contas Google são registradas na tabela `usuarios` com `provedor = 'google'` e identificador Google. Se um e-mail já estiver cadastrado com senha, o LoginSystem não combina automaticamente as duas contas; nesse caso, a pessoa deve entrar com a conta local.
 
-**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber `database/scripts/migrar-v2-0-para-v2-1-google.sql` antes de utilizar o login com Google. Execute a migração com um usuário MySQL que tenha privilégio de `ALTER`. Não é necessário executar essa etapa em uma instalação nova do banco.
-
 Para detalhes do fluxo OAuth e da estrutura do banco, consulte a documentação do código e a pasta `database/`.
 
 ## Organização do repositório
@@ -94,7 +92,7 @@ LoginSystem/
 ├── database/
 │   ├── DER/      # Diagrama entidade-relacionamento
 │   ├── DL/       # Diagrama do modelo lógico
-│   └── scripts/  # Criação e migração do banco
+│   └── scripts/  # Criação do banco
 ├── lib/          # Driver MySQL Connector/J utilizado pelo projeto
 ├── docs/         # UML, diagramas, UI/UX e apresentações
 └── support/      # Materiais de apoio

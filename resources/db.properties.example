@@ -1,5 +1,5 @@
 # Copie este arquivo para "db.properties" e preencha com os dados do MySQL local.
-# Crie antes o banco/tabela com database/schema.sql e configure o usuário conforme o README.
+# Crie antes o banco/tabela com database/scripts/schema.sql e configure o usuário conforme o README.
 # Troque a senha de exemplo pela mesma senha definida no MySQL.
 # O db.properties NÃO vai para o GitHub (está no .gitignore).
 

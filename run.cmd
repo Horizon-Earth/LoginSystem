@@ -7,18 +7,20 @@ if errorlevel 1 (
   echo Erro: instale um JDK 17 ou superior e tente novamente.
   exit /b 1
 )
-where docker >nul 2>nul
+where mysql >nul 2>nul
 if errorlevel 1 (
-  echo Erro: instale Docker Desktop com Docker Compose v2.
+  echo Erro: instale o cliente MySQL 8 ou superior e inicie o servico MySQL local.
   exit /b 1
 )
 
-echo Iniciando o banco de dados local de desenvolvimento...
-docker compose -f compose.yaml up -d --wait db
-if errorlevel 1 exit /b %errorlevel%
+if not exist "resources\db.properties" (
+  if defined LOGINSYSTEM_DB_URL if defined LOGINSYSTEM_DB_USER if defined LOGINSYSTEM_DB_PASSWORD goto iniciar
+  copy "resources\db.properties.example" "resources\db.properties" >nul
+  echo Criei resources\db.properties a partir do exemplo.
+  echo Configure a URL, o usuario e a senha do MySQL local e execute run.cmd novamente.
+  exit /b 1
+)
 
-set "LOGINSYSTEM_DB_URL=jdbc:mysql://127.0.0.1:3307/loginsystem?serverTimezone=America/Fortaleza&connectTimeout=5000&socketTimeout=10000"
-set "LOGINSYSTEM_DB_USER=loginsystem"
-set "LOGINSYSTEM_DB_PASSWORD=loginsystem_dev_only"
+:iniciar
 call mvnw.cmd -q javafx:run
 exit /b %errorlevel%

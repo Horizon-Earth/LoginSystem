@@ -38,20 +38,38 @@ Oferecer uma entrada autenticada para usuários, com cadastro de contas, valida�
 
 ## Como executar
 
-O projeto inclui Maven Wrapper, JavaFX como dependência gerenciada e um banco MySQL local em Docker. Não é necessário criar um projeto Eclipse nem instalar JavaFX ou Maven manualmente.
+O projeto usa Maven Wrapper e baixa o JavaFX na primeira compilação. O banco é um MySQL instalado e executado diretamente no computador.
 
 ### Requisitos
 
 - JDK 17 ou superior (`java` e `javac` disponíveis no `PATH`).
-- Docker Desktop (Windows/macOS) ou Docker Engine com Docker Compose v2 (Linux).
+- MySQL Server 8 ou superior instalado e em execução, com o cliente `mysql` disponível no `PATH`.
 - Conexão à internet na primeira execução para baixar Maven e JavaFX.
 
-### Iniciar em uma etapa
+### 1. Clonar e preparar o banco
 
 ~~~bash
 git clone https://github.com/Horizon-Earth/LoginSystem.git
 cd LoginSystem
 ~~~
+
+Inicie o serviço MySQL. No Linux, por exemplo, use `sudo systemctl start mysql`; no macOS, inicie o serviço MySQL instalado; no Windows, inicie o serviço MySQL pelo aplicativo **Serviços**.
+
+Crie o banco e a tabela usando um usuário administrador do MySQL:
+
+~~~bash
+mysql -u root -p < database/schema.sql
+~~~
+
+Depois, crie o usuário local da aplicação e dê somente as permissões necessárias:
+
+~~~sql
+CREATE USER IF NOT EXISTS 'loginsystem'@'localhost' IDENTIFIED BY 'SUA_SENHA';
+GRANT SELECT, INSERT, UPDATE ON loginsystem.usuarios TO 'loginsystem'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+### 2. Configurar e iniciar
 
 **Linux/macOS:**
 
@@ -65,19 +83,15 @@ cd LoginSystem
 run.cmd
 ~~~
 
-O script inicia o MySQL 8.4 em um container, cria o schema automaticamente, baixa o Maven na versão fixada pelo Wrapper e inicia a aplicação. O código-fonte, endpoints OAuth e configuração do banco estão neste repositório; não há APIs do aplicativo escondidas. A primeira execução pode levar alguns minutos.
+Na primeira execução, o script copia `resources/db.properties.example` para `resources/db.properties` e pede para preencher os dados da conexão MySQL. Depois, rode o script novamente. Esse arquivo é local e ignorado pelo Git. Também é possível definir `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD` no ambiente.
 
-O banco de desenvolvimento usa a porta `3307` e os dados de teste definidos em `compose.yaml`. Essas credenciais são somente para o container local educacional; não reutilize em um servidor ou produção. Os dados persistem no volume Docker `loginsystem-db-data`.
+Os scripts iniciam a aplicação pelo Maven Wrapper; não é necessário instalar Maven nem JavaFX manualmente. A primeira compilação baixa essas dependências e pode levar alguns minutos. Os endpoints OAuth e o código das integrações estão visíveis neste repositório.
 
-Para parar o banco: `docker compose down`. Para apagar também todas as contas locais: `docker compose down -v` (operação destrutiva).
+### Executar pelo Eclipse
 
-### Executar pelo Eclipse ou manualmente
+Importe a pasta clonada como **Existing Maven Project**. Para executar pelo Eclipse, configure a pasta de trabalho como raiz do repositório e use `loginsystem.Main`. Também é possível rodar `./mvnw javafx:run` (Windows: `mvnw.cmd javafx:run`) após iniciar o MySQL e preencher `resources/db.properties`.
 
-Importe a pasta clonada como **Existing Maven Project** no Eclipse. Para executar fora dos scripts, inicie o banco com `docker compose up -d --wait db` e rode `./mvnw javafx:run` (Windows: `mvnw.cmd javafx:run`). Os scripts também definem as variáveis de conexão local. A pasta de trabalho deve ser a raiz do repositório, pois o projeto carrega recursos por caminhos relativos.
-
-### Banco existente / configuração local
-
-O modo rápido usa o banco descartável de desenvolvimento do Compose. Para conectar a outro MySQL, crie `resources/db.properties` a partir de `resources/db.properties.example` ou defina `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD`. As variáveis de ambiente prevalecem sobre o arquivo local. O schema inicial está em `database/schema.sql`.
+O schema inicial está em `database/schema.sql`. Para conectar a outro MySQL, atualize os valores locais de `resources/db.properties` ou defina as variáveis de ambiente acima; as variáveis prevalecem sobre o arquivo.
 
 ## Login com o Google
 
@@ -92,7 +106,7 @@ O fluxo OAuth 2.0 com PKCE, os endpoints públicos do Google e a lógica de call
 
 Contas Google são registradas na tabela `usuarios` com `provedor = 'google'` e identificador Google. Se um e-mail já estiver cadastrado com senha, o LoginSystem não combina automaticamente as duas contas; nesse caso, a pessoa deve entrar com a conta local.
 
-**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber `database/migrar-v2-0-para-v2-1-google.sql` antes de utilizar o login com Google. Execute a migração com um usuário MySQL que tenha privilégio de `ALTER`. Não é necessário executar essa etapa para o banco novo criado pelo Compose.
+**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber `database/migrar-v2-0-para-v2-1-google.sql` antes de utilizar o login com Google. Execute a migração com um usuário MySQL que tenha privilégio de `ALTER`. Não é necessário executar essa etapa em uma instalação nova do banco.
 
 Para detalhes do fluxo OAuth e da estrutura do banco, consulte a documentação do código e a pasta `database/`.
 

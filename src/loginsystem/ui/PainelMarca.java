@@ -28,7 +28,9 @@ final class PainelMarca {
         formulario.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(formulario, Priority.ALWAYS);
 
-        HBox layout = new HBox(formulario, criarPainelEspacial());
+        StackPane painelEspacial = criarPainelEspacial();
+        HBox layout = new HBox(formulario, painelEspacial);
+        layout.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         layout.getStyleClass().add("layout-login");
 
         StackPane raiz = new StackPane(layout);
@@ -69,9 +71,9 @@ final class PainelMarca {
         painel.fitHeightProperty().bind(visual.heightProperty().multiply(0.92));
         painel.setTranslateY(45);
         visual.getStyleClass().add("painel-espacial");
-        visual.setMinWidth(320);
-        visual.setPrefWidth(600);
-        visual.setMaxWidth(Double.MAX_VALUE);
+        visual.setMinSize(320, 560);
+        visual.setPrefSize(600, 760);
+        visual.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         HBox.setHgrow(visual, Priority.ALWAYS);
         return visual;
     }

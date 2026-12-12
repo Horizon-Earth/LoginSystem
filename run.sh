@@ -8,16 +8,17 @@ if ! command -v java >/dev/null 2>&1; then
     printf 'Erro: instale um JDK 17 ou superior e tente novamente.\n' >&2
     exit 1
 fi
-if ! command -v docker >/dev/null 2>&1; then
-    printf 'Erro: instale Docker Desktop/Engine com Docker Compose v2.\n' >&2
+if ! command -v mysql >/dev/null 2>&1; then
+    printf 'Erro: instale o cliente MySQL 8 ou superior e inicie o serviço MySQL local.\n' >&2
     exit 1
 fi
 
-printf 'Iniciando o banco de dados local de desenvolvimento...\n'
-docker compose -f compose.yaml up -d --wait db
-
-export LOGINSYSTEM_DB_URL='jdbc:mysql://127.0.0.1:3307/loginsystem?serverTimezone=America/Fortaleza&connectTimeout=5000&socketTimeout=10000'
-export LOGINSYSTEM_DB_USER='loginsystem'
-export LOGINSYSTEM_DB_PASSWORD='loginsystem_dev_only'
+if [ ! -f resources/db.properties ] \
+    && { [ -z "${LOGINSYSTEM_DB_URL:-}" ] || [ -z "${LOGINSYSTEM_DB_USER:-}" ] || [ -z "${LOGINSYSTEM_DB_PASSWORD:-}" ]; }; then
+    cp resources/db.properties.example resources/db.properties
+    printf 'Criei resources/db.properties a partir do exemplo.\n'
+    printf 'Configure a URL, o usuário e a senha do MySQL local e execute ./run.sh novamente.\n'
+    exit 1
+fi
 
 exec ./mvnw -q javafx:run

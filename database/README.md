@@ -1,13 +1,26 @@
 <img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
 
-# Dados e persistência
+# Banco de dados
 
 [LoginSystem](../README.md)
 
-A autenticação por senha e por Google persiste contas no MySQL.
+O LoginSystem utiliza MySQL para armazenar contas autenticadas por senha ou pelo Google.
 
-- [DER de usuários](DER/README.md)
-- [Modelo lógico](DL/README.md)
+## Modelagem
+
+- [Diagrama entidade-relacionamento (DER)](DER/README.md)
+- [Diagrama do modelo lógico (DL)](DL/README.md)
 - [Scripts SQL](scripts/README.md)
 
-O banco do login não tem vínculo SQL com a Agenda de Contatos.
+## Estrutura
+
+- Banco: `loginsystem`
+- Tabela: `usuarios`
+- Engine: InnoDB
+- Codificação: `utf8mb4`
+
+O banco é exclusivo do LoginSystem e não possui relacionamento SQL com o banco da Agenda de Contatos.
+
+## Instalação
+
+Em uma instalação nova, o `run.sh` utiliza automaticamente o [script de criação](scripts/schema.sql). Para configuração manual, consulte as instruções de execução no [README principal](../README.md).

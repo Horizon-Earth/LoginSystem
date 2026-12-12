@@ -2,23 +2,14 @@
 
 # Diagrama entidade-relacionamento (DER)
 
-[LoginSystem](../../README.md) · [Dados e persistência](../README.md)
+[LoginSystem](../../README.md) · [Banco de dados](../README.md)
 
-Entidade persistida no [schema oficial](../schema.sql). Não há relações com tabelas de outros módulos.
+O DER representa conceitualmente a entidade de usuários do LoginSystem, que reúne contas autenticadas por senha e contas autenticadas pelo Google.
 
-```mermaid
-erDiagram
-    USUARIOS {
-        int id PK
-        varchar usuario UK
-        varchar email UK
-        varchar senha_hash
-        varchar provedor
-        varchar google_id UK
-        varchar foto_url
-        datetime criado_em
-        datetime ultimo_acesso
-    }
-```
+![Diagrama entidade-relacionamento da entidade usuarios](usuarios-DER.png)
 
-`google_id` é único quando preenchido. A sessão exibida na interface não é uma tabela.
+A entidade possui nove atributos. Os atributos sublinhados no diagrama identificam valores únicos: `id`, `usuario`, `email` e `google_id`. Os atributos marcados como opcionais podem receber valor nulo.
+
+A entidade não possui relacionamentos com outras entidades neste banco. A sessão da aplicação não é persistida como uma tabela.
+
+[Diagrama do modelo lógico (DL)](../DL/README.md) · [Script SQL](../scripts/schema.sql)

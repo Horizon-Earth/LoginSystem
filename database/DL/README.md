@@ -2,18 +2,25 @@
 
 # Modelo lógico (DL)
 
-[LoginSystem](../../README.md) · [Dados e persistência](../README.md)
+[LoginSystem](../../README.md) · [Banco de dados](../README.md)
 
-Banco: `loginsystem`. Tabela: `usuarios`.
+Banco: `loginsystem` · Tabela: `usuarios`
 
-| Campo | Tipo | Regra |
-| --- | --- | --- |
-| `id` | INT UNSIGNED | Chave primária autoincremental |
-| `usuario`, `email` | VARCHAR(30), VARCHAR(120) | Obrigatórios e únicos |
-| `senha_hash` | VARCHAR(255) | Pode ser nulo para login Google |
-| `provedor` | VARCHAR(20) | Obrigatório, padrão `senha`; valores permitidos `senha` e `google` |
-| `google_id` | VARCHAR(255) | Opcional, único quando informado |
-| `foto_url` | VARCHAR(500) | Opcional |
-| `criado_em`, `ultimo_acesso` | DATETIME | Criação obrigatória com data atual; último acesso opcional |
+O diagrama apresenta os campos, tipos de dados e restrições definidos para a tabela.
 
-[SQL de referência](../schema.sql).
+![Diagrama do modelo lógico da tabela usuarios](usuarios-DL.png)
+
+## Restrições
+
+- `id`: chave primária (`PRIMARY KEY`), inteiro sem sinal e com incremento automático.
+- `usuario` e `email`: obrigatórios e únicos.
+- `senha_hash`: permite valor nulo, utilizado nas contas autenticadas pelo Google.
+- `provedor`: obrigatório, com valor padrão `senha`; aceita somente `senha` ou `google`.
+- `google_id`: opcional e único quando informado.
+- `foto_url`: opcional.
+- `criado_em`: obrigatório e preenchido automaticamente com a data e hora da criação.
+- `ultimo_acesso`: opcional.
+
+A tabela utiliza InnoDB e codificação `utf8mb4`.
+
+[Diagrama entidade-relacionamento (DER)](../DER/README.md) · [Script SQL de referência](../scripts/schema.sql)

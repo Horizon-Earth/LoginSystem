@@ -38,82 +38,61 @@ Oferecer uma entrada autenticada para usuários, com cadastro de contas, valida�
 
 ## Como executar
 
+O projeto inclui Maven Wrapper, JavaFX como dependência gerenciada e um banco MySQL local em Docker. Não é necessário criar um projeto Eclipse nem instalar JavaFX ou Maven manualmente.
+
 ### Requisitos
 
-- JDK instalado e configurado.
-- SDK do JavaFX adicionado ao Build Path do projeto.
-- MySQL 8+ instalado e em execução.
-- MySQL Connector/J, incluído em `lib/`, adicionado ao Build Path.
+- JDK 17 ou superior (`java` e `javac` disponíveis no `PATH`).
+- Docker Desktop (Windows/macOS) ou Docker Engine com Docker Compose v2 (Linux).
+- Conexão à internet na primeira execução para baixar Maven e JavaFX.
 
-### 1. Clonar o repositório
+### Iniciar em uma etapa
 
 ~~~bash
 git clone https://github.com/Horizon-Earth/LoginSystem.git
 cd LoginSystem
 ~~~
 
-### 2. Importar no Eclipse
-
-O repositório não contém um projeto Eclipse pronto para importação. Crie/importe um projeto Java usando a pasta clonada, marque `src/` como pasta de fontes e adicione o SDK do JavaFX ao Build Path.
-
-### 3. Criar o banco de dados
-
-Com o MySQL em execução, crie o banco e a tabela:
-
-**Linux (Ubuntu):**
+**Linux/macOS:**
 
 ~~~bash
-sudo mysql < database/schema.sql
+./run.sh
 ~~~
 
-**Windows ou macOS:**
+**Windows (Prompt de Comando):**
 
-~~~bash
-mysql -u root -p < database/schema.sql
+~~~bat
+run.cmd
 ~~~
 
-Depois, crie um usuário próprio para a aplicação e conceda as permissões necessárias. Exemplo:
+O script inicia o MySQL 8.4 em um container, cria o schema automaticamente, baixa o Maven na versão fixada pelo Wrapper e inicia a aplicação. O código-fonte, endpoints OAuth e configuração do banco estão neste repositório; não há APIs do aplicativo escondidas. A primeira execução pode levar alguns minutos.
 
-~~~sql
-CREATE USER 'loginsystem'@'localhost' IDENTIFIED BY 'SUA_SENHA';
-GRANT SELECT, INSERT, UPDATE ON loginsystem.usuarios TO 'loginsystem'@'localhost';
-FLUSH PRIVILEGES;
-~~~
+O banco de desenvolvimento usa a porta `3307` e os dados de teste definidos em `compose.yaml`. Essas credenciais são somente para o container local educacional; não reutilize em um servidor ou produção. Os dados persistem no volume Docker `loginsystem-db-data`.
 
-### 4. Configurar a conexão
+Para parar o banco: `docker compose down`. Para apagar também todas as contas locais: `docker compose down -v` (operação destrutiva).
 
-Copie `resources/db.properties.example` para `resources/db.properties` e preencha os dados locais de conexão. O arquivo real está no `.gitignore` e não deve ser enviado ao GitHub.
+### Executar pelo Eclipse ou manualmente
 
-### 5. Executar
+Importe a pasta clonada como **Existing Maven Project** no Eclipse. Para executar fora dos scripts, inicie o banco com `docker compose up -d --wait db` e rode `./mvnw javafx:run` (Windows: `mvnw.cmd javafx:run`). Os scripts também definem as variáveis de conexão local. A pasta de trabalho deve ser a raiz do repositório, pois o projeto carrega recursos por caminhos relativos.
 
-No Eclipse, execute `src/loginsystem/Main.java` como **Java Application**. Inicie a aplicação a partir da raiz do repositório, pois imagens, ícones, estilos e configurações são carregados por caminhos relativos.
+### Banco existente / configuração local
+
+O modo rápido usa o banco descartável de desenvolvimento do Compose. Para conectar a outro MySQL, crie `resources/db.properties` a partir de `resources/db.properties.example` ou defina `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD`. As variáveis de ambiente prevalecem sobre o arquivo local. O schema inicial está em `database/schema.sql`.
 
 ## Login com o Google
 
-A autenticação Google é opcional. Para habilitá-la:
+O login local por usuário e senha funciona sem configurar o Google. A autenticação Google é opcional e requer credenciais OAuth próprias:
 
 1. Configure uma credencial OAuth 2.0 do tipo **Aplicativo para computador (Desktop)** no Google Cloud.
 2. Copie `resources/google.properties.example` para `resources/google.properties`.
-3. Informe o Client ID e o Client Secret da credencial.
-4. Inclua as contas de teste nas configurações do consentimento, quando necessário.
+3. Informe Client ID e Client Secret da credencial local.
+4. Inclua as contas de teste nas configurações de consentimento, quando aplicável.
 
-O arquivo `resources/google.properties` é local, está no `.gitignore` e não deve ser publicado. O fluxo usa OAuth 2.0 com PKCE, abre o navegador padrão e recebe o retorno por um callback local temporário. O sistema só aceita endereços de e-mail verificados pelo Google.
+O fluxo OAuth 2.0 com PKCE, os endpoints públicos do Google e a lógica de callback estão visíveis em `src/loginsystem/auth/AutenticacaoGoogle.java`. As credenciais reais ficam em `resources/google.properties`, que é ignorado pelo Git. Mesmo em projeto educacional, não publique secrets reais: quem clonar pode cadastrar as próprias credenciais no arquivo local. O sistema só aceita e-mails verificados pelo Google.
 
 Contas Google são registradas na tabela `usuarios` com `provedor = 'google'` e identificador Google. Se um e-mail já estiver cadastrado com senha, o LoginSystem não combina automaticamente as duas contas; nesse caso, a pessoa deve entrar com a conta local.
 
-**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber a migração abaixo antes de utilizar o login com Google. Execute com um usuário MySQL que tenha privilégio de `ALTER`:
-
-**Linux (Ubuntu):**
-
-~~~bash
-sudo mysql loginsystem < database/migrar-v2-0-para-v2-1-google.sql
-~~~
-
-**Windows ou macOS:**
-
-~~~bash
-mysql -u root -p loginsystem < database/migrar-v2-0-para-v2-1-google.sql
-~~~
+**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber `database/migrar-v2-0-para-v2-1-google.sql` antes de utilizar o login com Google. Execute a migração com um usuário MySQL que tenha privilégio de `ALTER`. Não é necessário executar essa etapa para o banco novo criado pelo Compose.
 
 Para detalhes do fluxo OAuth e da estrutura do banco, consulte a documentação do código e a pasta `database/`.
 

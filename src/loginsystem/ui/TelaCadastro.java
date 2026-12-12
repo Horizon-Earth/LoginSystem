@@ -133,7 +133,7 @@ public class TelaCadastro {
         );
         formulario.setAlignment(Pos.CENTER_LEFT);
         formulario.setPadding(new Insets(36, 48, 32, 48));
-        formulario.setPrefWidth(460);
+        formulario.setPrefWidth(600);
         formulario.getStyleClass().add("painel-formulario");
 
         Scene cena = PainelMarca.criarCena(formulario);

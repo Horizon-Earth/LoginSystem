@@ -9,7 +9,8 @@ import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import loginsystem.auth.Autenticacao;
@@ -18,6 +19,7 @@ import loginsystem.auth.DadosGoogle;
 import loginsystem.model.Sessao;
 import loginsystem.model.Usuario;
 import loginsystem.util.Alertas;
+import loginsystem.util.Recursos;
 
 /**
  * Tela de login do Horizon Earth.
@@ -34,18 +36,11 @@ public class TelaLogin {
 
     public void mostrar() {
 
-        Label titulo = new Label("Entrar");
+        Label titulo = new Label("Horizon");
         titulo.getStyleClass().add("titulo-card");
 
-        Label pergunta = new Label("Não tem uma conta? ");
-        pergunta.getStyleClass().add("texto-card");
-
-        Hyperlink linkCadastro = new Hyperlink("Cadastre-se");
-        linkCadastro.getStyleClass().add("link-card");
-        linkCadastro.setOnAction(e -> new TelaCadastro(palco).mostrar());
-
-        HBox linhaCadastro = new HBox(pergunta, linkCadastro);
-        linhaCadastro.setAlignment(Pos.CENTER_LEFT);
+        Label subtitulo = new Label("Entre para acessar o aplicativo");
+        subtitulo.getStyleClass().add("subtitulo-login");
 
         // ----- Usuário -----
         Label labelUsuario = new Label("Usuário");
@@ -53,7 +48,12 @@ public class TelaLogin {
 
         TextField campoUsuario = new TextField();
         campoUsuario.setPromptText("Seu usuário");
-        campoUsuario.getStyleClass().add("campo-card");
+        campoUsuario.getStyleClass().addAll("campo-card", "campo-com-icone");
+        ImageView iconeUsuario = Recursos.criarIcone(PainelMarca.CAMINHO_ICONES + "pessoa.png", 18, 18);
+        iconeUsuario.setMouseTransparent(true);
+        StackPane caixaUsuario = new StackPane(campoUsuario, iconeUsuario);
+        StackPane.setAlignment(iconeUsuario, Pos.CENTER_LEFT);
+        StackPane.setMargin(iconeUsuario, new Insets(0, 0, 0, 16));
 
         // ----- Senha (com olho) -----
         Label labelSenha = new Label("Senha");
@@ -62,7 +62,7 @@ public class TelaLogin {
         CampoSenha campoSenha = new CampoSenha("Sua senha");
 
         // ----- Botão Entrar -----
-        Button botaoEntrar = new Button("Entrar no Sistema");
+        Button botaoEntrar = new Button("Entrar");
         botaoEntrar.setMaxWidth(Double.MAX_VALUE);
         botaoEntrar.setPrefHeight(48);
         botaoEntrar.getStyleClass().add("botao-principal");
@@ -95,7 +95,7 @@ public class TelaLogin {
                     palco.close();
                 } else {
                     botaoEntrar.setDisable(false);
-                    botaoEntrar.setText("Entrar no Sistema");
+                    botaoEntrar.setText("Entrar");
                     // Mensagem genérica: não revela se foi o usuário ou a senha
                     Alertas.mostrarErro("Falha no login", "Usuário ou senha incorretos.");
                     campoSenha.limpar();
@@ -105,7 +105,7 @@ public class TelaLogin {
 
             tarefa.setOnFailed(ev -> {
                 botaoEntrar.setDisable(false);
-                botaoEntrar.setText("Entrar no Sistema");
+                botaoEntrar.setText("Entrar");
                 tarefa.getException().printStackTrace();
                 Alertas.mostrarErroBanco();
             });
@@ -119,53 +119,35 @@ public class TelaLogin {
         campoUsuario.setOnAction(e -> campoSenha.focar());
         campoSenha.aoConfirmar(botaoEntrar::fire);
 
-        // ----- Divisor "ou" -----
-        Label divisorEsquerda = new Label("");
-        divisorEsquerda.setMaxWidth(Double.MAX_VALUE);
-        divisorEsquerda.getStyleClass().add("linha-divisora");
-        HBox.setHgrow(divisorEsquerda, Priority.ALWAYS);
+        Hyperlink linkCadastro = new Hyperlink("Criar conta");
+        linkCadastro.getStyleClass().add("link-card");
+        linkCadastro.setOnAction(e -> new TelaCadastro(palco).mostrar());
 
-        Label divisorTexto = new Label("ou entre com");
-        divisorTexto.getStyleClass().add("texto-divisor");
+        Label textoConta = new Label("Ainda não tem uma conta?");
+        textoConta.getStyleClass().add("texto-card");
 
-        Label divisorDireita = new Label("");
-        divisorDireita.setMaxWidth(Double.MAX_VALUE);
-        divisorDireita.getStyleClass().add("linha-divisora");
-        HBox.setHgrow(divisorDireita, Priority.ALWAYS);
-
-        HBox divisor = new HBox(10, divisorEsquerda, divisorTexto, divisorDireita);
-        divisor.setAlignment(Pos.CENTER);
-
-        // ----- Botões Google / Apple -----
-        Button botaoGoogle = new Button("Google");
-        botaoGoogle.setPrefHeight(44);
+        Button botaoGoogle = new Button("Entrar com Google");
+        botaoGoogle.setPrefHeight(42);
         botaoGoogle.getStyleClass().add("botao-social");
-        HBox.setHgrow(botaoGoogle, Priority.ALWAYS);
         botaoGoogle.setMaxWidth(Double.MAX_VALUE);
         botaoGoogle.setOnAction(e -> entrarComGoogle(botaoGoogle));
 
-        Button botaoApple = new Button("Apple");
-        botaoApple.setPrefHeight(44);
-        botaoApple.getStyleClass().add("botao-social");
-        HBox.setHgrow(botaoApple, Priority.ALWAYS);
-        botaoApple.setMaxWidth(Double.MAX_VALUE);
-        botaoApple.setOnAction(e -> Alertas.mostrarIndisponivel());
+        HBox linhaCadastro = new HBox(5, textoConta, linkCadastro);
+        linhaCadastro.setAlignment(Pos.CENTER_LEFT);
 
-        HBox linhaSocial = new HBox(12, botaoGoogle, botaoApple);
-
-        // ==================== MONTAGEM DO CARD ====================
+        // ==================== MONTAGEM DO PAINEL ====================
         VBox formulario = new VBox(14,
-            titulo, linhaCadastro,
-            new VBox(6, labelUsuario, campoUsuario),
-            new VBox(6, labelSenha, campoSenha),
+            titulo, subtitulo,
+            new VBox(7, labelUsuario, caixaUsuario),
+            new VBox(7, labelSenha, campoSenha),
             botaoEntrar,
-            divisor,
-            linhaSocial
+            botaoGoogle,
+            linhaCadastro
         );
-        formulario.setSpacing(16);
+        formulario.setSpacing(20);
         formulario.setAlignment(Pos.CENTER_LEFT);
-        formulario.setPadding(new Insets(48, 48, 40, 48));
-        formulario.setPrefWidth(460);
+        formulario.setPadding(new Insets(48, 72, 48, 72));
+        formulario.setPrefWidth(600);
         formulario.getStyleClass().add("painel-formulario");
 
         Scene cena = PainelMarca.criarCena(formulario);

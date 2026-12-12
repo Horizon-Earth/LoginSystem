@@ -2,23 +2,23 @@
 
 # Diagrama entidade-relacionamento (DER)
 
-[LoginSystem](../../README.md) · [Dados e persistência](../README.md)
+[LoginSystem](../../README.md) · [Banco de dados](../README.md)
 
-Entidade persistida no [schema oficial](../schema.sql). Não há relações com tabelas de outros módulos.
+O diagrama representa a tabela persistida pelo [schema SQL](../scripts/schema.sql).
 
 ```mermaid
 erDiagram
     USUARIOS {
-        int id PK
-        varchar usuario UK
-        varchar email UK
-        varchar senha_hash
-        varchar provedor
-        varchar google_id UK
-        varchar foto_url
-        datetime criado_em
-        datetime ultimo_acesso
+        INT id PK
+        VARCHAR usuario UK
+        VARCHAR email UK
+        VARCHAR senha_hash
+        VARCHAR provedor
+        VARCHAR google_id UK
+        VARCHAR foto_url
+        DATETIME criado_em
+        DATETIME ultimo_acesso
     }
 ```
 
-`google_id` é único quando preenchido. A sessão exibida na interface não é uma tabela.
+A tabela não possui relacionamentos com outras entidades. O campo `google_id` é único quando informado; contas locais podem manter esse campo nulo. A sessão da aplicação não é persistida como tabela.

@@ -31,7 +31,7 @@ Oferecer uma entrada autenticada para usuários, com cadastro de contas, valida�
 ## Tecnologias utilizadas
 
 - **Java** e **JavaFX** para a aplicação desktop.
-- **MySQL 8+** para armazenar as contas.
+- **MySQL 8.0.16 ou superior** para armazenar as contas.
 - **JDBC / MySQL Connector/J** para a conexão com o banco.
 - **OAuth 2.0 com PKCE** para a autenticação opcional com Google.
 - **Eclipse** como ambiente de desenvolvimento documentado.
@@ -43,7 +43,7 @@ O projeto usa Maven Wrapper e baixa o JavaFX na primeira compilação. O banco �
 ### Requisitos
 
 - JDK 17 ou superior (`java` disponível no `PATH`).
-- MySQL Server 8 ou superior instalado e em execução, com `mysql` e `mysqladmin` disponíveis no `PATH`.
+- MySQL Server 8.0.16 ou superior instalado e em execução, com `mysql` e `mysqladmin` disponíveis no `PATH`.
 - A senha administrativa do MySQL (`root`) na primeira execução.
 - Conexão à internet na primeira execução para baixar Maven e JavaFX.
 
@@ -78,7 +78,7 @@ O fluxo OAuth 2.0 com PKCE, os endpoints públicos do Google e a lógica de call
 
 Contas Google são registradas na tabela `usuarios` com `provedor = 'google'` e identificador Google. Se um e-mail já estiver cadastrado com senha, o LoginSystem não combina automaticamente as duas contas; nesse caso, a pessoa deve entrar com a conta local.
 
-**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber `database/migrar-v2-0-para-v2-1-google.sql` antes de utilizar o login com Google. Execute a migração com um usuário MySQL que tenha privilégio de `ALTER`. Não é necessário executar essa etapa em uma instalação nova do banco.
+**Migração de bancos antigos:** bancos criados na versão 2.0.0 precisam receber `database/scripts/migrar-v2-0-para-v2-1-google.sql` antes de utilizar o login com Google. Execute a migração com um usuário MySQL que tenha privilégio de `ALTER`. Não é necessário executar essa etapa em uma instalação nova do banco.
 
 Para detalhes do fluxo OAuth e da estrutura do banco, consulte a documentação do código e a pasta `database/`.
 
@@ -91,7 +91,10 @@ LoginSystem/
 ├── .gitignore
 ├── src/          # Código-fonte Java organizado por pacotes
 ├── resources/    # Ícones, imagens, estilos e exemplos de configuração
-├── database/    # Modelagem, criação e migração do banco MySQL
+├── database/
+│   ├── DER/      # Diagrama entidade-relacionamento
+│   ├── DL/       # Diagrama do modelo lógico
+│   └── scripts/  # Criação e migração do banco
 ├── lib/          # Driver MySQL Connector/J utilizado pelo projeto
 ├── docs/         # UML, diagramas, UI/UX e apresentações
 └── support/      # Materiais de apoio

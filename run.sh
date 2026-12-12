@@ -35,8 +35,8 @@ if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
     exit 1
 fi
 
-if [[ ! -f database/schema.sql ]]; then
-    printf 'ERRO: não encontrei database/schema.sql. Execute este script na pasta do projeto clonado.\n' >&2
+if [[ ! -f database/scripts/schema.sql ]]; then
+    printf 'ERRO: não encontrei database/scripts/schema.sql. Execute este script na pasta do projeto clonado.\n' >&2
     exit 1
 fi
 
@@ -92,7 +92,6 @@ else
         exit 1
     fi
 
-    # Senha aleatória hexadecimal: segura para SQL, arquivo .properties e opções do MySQL.
     SENHA_BANCO="$(od -An -N24 -tx1 /dev/urandom | tr -d '[:space:]')"
     if [[ ${#SENHA_BANCO} -ne 48 ]]; then
         printf 'ERRO: não foi possível gerar uma senha segura para o usuário do banco.\n' >&2
@@ -113,7 +112,7 @@ SQL
 
     printf 'Criando banco, tabela e usuário local...\n'
     mysql --defaults-extra-file="$ARQUIVO_ADMIN" < "$ARQUIVO_SQL"
-    mysql --defaults-extra-file="$ARQUIVO_ADMIN" < database/schema.sql
+    mysql --defaults-extra-file="$ARQUIVO_ADMIN" < database/scripts/schema.sql
     mysql --defaults-extra-file="$ARQUIVO_ADMIN" -e \
         "GRANT SELECT, INSERT, UPDATE ON loginsystem.usuarios TO 'loginsystem'@'localhost'; FLUSH PRIVILEGES;"
 

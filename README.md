@@ -42,64 +42,28 @@ O projeto usa Maven Wrapper e baixa o JavaFX na primeira compilação. O banco �
 
 ### Requisitos
 
-- JDK 17 ou superior (`java` e `javac` disponíveis no `PATH`).
-- MySQL Server 8 ou superior instalado e em execução, com o cliente `mysql` disponível no `PATH`.
+- JDK 17 ou superior (`java` disponível no `PATH`).
+- MySQL Server 8 ou superior instalado e em execução, com `mysql` e `mysqladmin` disponíveis no `PATH`.
+- A senha administrativa do MySQL (`root`) na primeira execução.
 - Conexão à internet na primeira execução para baixar Maven e JavaFX.
 
-### 1. Clonar e preparar o banco
+### Clonar e iniciar (Linux/macOS)
 
 ~~~bash
 git clone https://github.com/Horizon-Earth/LoginSystem.git
 cd LoginSystem
-~~~
-
-Inicie o serviço MySQL. No Linux, por exemplo, use `sudo systemctl start mysql`; no macOS, inicie o serviço MySQL instalado; no Windows, inicie o serviço MySQL pelo aplicativo **Serviços**.
-
-Crie o banco e a tabela usando um usuário administrador do MySQL:
-
-~~~bash
-mysql -u root -p < database/schema.sql
-~~~
-
-Depois, abra uma sessão administrativa do MySQL:
-
-~~~bash
-mysql -u root -p
-~~~
-
-No prompt `mysql>`, crie o usuário da aplicação e dê somente as permissões necessárias. Use uma senha sua no lugar de `SUA_SENHA` e anote-a para preencher `resources/db.properties`:
-
-~~~sql
-CREATE USER IF NOT EXISTS 'loginsystem'@'localhost' IDENTIFIED BY 'SUA_SENHA';
-GRANT SELECT, INSERT, UPDATE ON loginsystem.usuarios TO 'loginsystem'@'localhost';
-FLUSH PRIVILEGES;
-~~~
-
-Saia do prompt com `exit`. O arquivo `resources/db.properties` precisa apontar para `localhost:3306/loginsystem`, usuário `loginsystem` e a mesma senha definida acima. O valor de exemplo não é uma senha real.
-
-### 2. Configurar e iniciar
-
-**Linux/macOS:**
-
-~~~bash
 ./run.sh
 ~~~
 
-**Windows (Prompt de Comando):**
+O serviço MySQL precisa estar instalado e iniciado antes de rodar o script. Na primeira execução, `run.sh` pede a senha administrativa do MySQL sem exibi-la, cria o banco, a tabela e um usuário exclusivo da aplicação, gera uma senha local e inicia o programa. A configuração fica em `resources/db.properties`, com permissões restritas, e esse arquivo é ignorado pelo Git. Nas próximas execuções, basta rodar `./run.sh` novamente; não é necessário instalar Maven nem JavaFX manualmente.
 
-~~~bat
-run.cmd
-~~~
+O script não instala nem inicia o servidor MySQL e precisa conseguir autenticar como `root` usando a senha informada. Se o MySQL local usa autenticação por socket sem senha, configure uma forma de autenticação administrativa por senha ou execute a configuração manual descrita em `database/README.md`.
 
-Na primeira execução, o script copia `resources/db.properties.example` para `resources/db.properties` e pede para preencher os dados da conexão MySQL. Depois, rode o script novamente. Esse arquivo é local e ignorado pelo Git. Também é possível definir `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD` no ambiente.
+**Windows:** o `run.cmd` não executa o bootstrap automático do banco. O fluxo de preparação automática descrito acima é pelo `run.sh` em Linux/macOS.
 
-Os scripts iniciam a aplicação pelo Maven Wrapper; não é necessário instalar Maven nem JavaFX manualmente. A primeira compilação baixa essas dependências e pode levar alguns minutos. Os endpoints OAuth e o código das integrações estão visíveis neste repositório.
+**Eclipse:** importe a pasta como **Existing Maven Project**, use `loginsystem.Main` e configure a pasta de trabalho como raiz do repositório. O banco deve estar iniciado e `resources/db.properties` criado. Também é possível iniciar com `./mvnw javafx:run` depois da preparação inicial.
 
-### Executar pelo Eclipse
-
-Importe a pasta clonada como **Existing Maven Project**. Para executar pelo Eclipse, configure a pasta de trabalho como raiz do repositório e use `loginsystem.Main`. Também é possível rodar `./mvnw javafx:run` (Windows: `mvnw.cmd javafx:run`) após iniciar o MySQL e preencher `resources/db.properties`.
-
-O schema inicial está em `database/schema.sql`. Para conectar a outro MySQL, atualize os valores locais de `resources/db.properties` ou defina as variáveis de ambiente acima; as variáveis prevalecem sobre o arquivo.
+As variáveis `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD`, quando definidas, prevalecem sobre o arquivo local. Os endpoints OAuth e o código das integrações estão visíveis neste repositório.
 
 ## Login com o Google
 
